@@ -1,0 +1,339 @@
+﻿@using GPRWeb.Modelos.Enumeradores
+@model GPRWeb.Models.MoviesViewModel
+@{
+    ViewBag.Title = "Películas";
+}
+
+<style>
+    /* ===== PAGE ===== */
+    .page {
+        padding: 40px 70px;
+    }
+
+    .page-title {
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 30px;
+    }
+
+    /* ===== TOP BAR ===== */
+    .top-bar {
+        display: flex;
+        justify-content: space-between; /* mantiene filtros a la izquierda y buscador a la derecha */
+        align-items: center;
+        margin-bottom: 25px;
+    }
+
+    /* BOTÓN FILTROS */
+    .filter-toggle {
+        background: #1f1f1f;
+        color: white;
+        border: none;
+        padding: 10px 18px;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+        .filter-toggle:hover {
+            background: #e50914;
+        }
+
+    /* ===== SEARCH ===== */
+    .search-right {
+        display: flex;
+        align-items: center;
+        flex-wrap: nowrap;
+        justify-content: flex-end; /* lo alinea a la derecha */
+        width: 100%;
+    }
+
+        .search-right form {
+            display: flex;
+            flex: 0 1 auto;
+            min-width: 0;
+        }
+
+    .search-input {
+        background: #1f1f1f;
+        border: none;
+        color: white;
+        padding: 10px 16px;
+        border-radius: 25px 0 0 25px;
+        outline: none;
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+        .search-input::placeholder {
+            color: #aaa;
+        }
+
+    .search-btn {
+        background: #e50914;
+        border: none;
+        color: white;
+        padding: 10px 18px;
+        border-radius: 0 25px 25px 0;
+        cursor: pointer;
+        transition: 0.3s;
+        flex: 0 0 auto;
+    }
+
+        .search-btn:hover {
+            background: #b20710;
+        }
+
+    /* ===== GENRES ===== */
+    .genre-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 30px;
+        transition: all 0.4s ease;
+        overflow: hidden;
+    }
+
+        .genre-container.collapsed {
+            max-height: 0;
+            opacity: 0;
+            margin-bottom: 0;
+        }
+
+        .genre-container:not(.collapsed) {
+            max-height: 500px;
+            opacity: 1;
+        }
+
+    .genre-btn {
+        padding: 8px 16px;
+        border-radius: 20px;
+        background: #1f1f1f;
+        color: white;
+        text-decoration: none;
+        transition: 0.3s;
+        font-size: 14px;
+    }
+
+        .genre-btn:hover {
+            background: #e50914;
+        }
+
+    .active-genre {
+        background: #e50914 !important;
+        color: white !important;
+    }
+
+    /* ===== GRID ===== */
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 25px;
+    }
+
+    @@media (max-width: 1024px) {
+        .grid {
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    @@media (max-width: 480px) {
+        .grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    /* ===== CARD ===== */
+    .movie-card {
+        position: relative;
+        cursor: pointer;
+        transition: 0.3s ease;
+    }
+
+        .movie-card img {
+            width: 100%;
+            border-radius: 14px;
+        }
+
+        .movie-card:hover {
+            transform: scale(1.06);
+        }
+
+    /* ===== OVERLAY ===== */
+    .overlay-hover {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+        border-radius: 14px;
+        opacity: 0;
+        transition: 0.3s;
+        display: flex;
+        align-items: flex-end;
+        padding: 15px;
+    }
+
+    .movie-card:hover .overlay-hover {
+        opacity: 1;
+    }
+
+    .overlay-hover h5 {
+        margin: 0;
+        font-size: 15px;
+    }
+
+    /* ===== RATING ===== */
+    .rating {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        padding: 5px 9px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .green {
+        background: #21d07a;
+    }
+
+    .orange {
+        background: #f5c518;
+    }
+
+    .red {
+        background: #db2360;
+    }
+
+    /* ===== LOADER ===== */
+    .overlay-loading {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.6);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+    }
+
+    .spinner {
+        width: 60px;
+        height: 60px;
+        border: 6px solid #333;
+        border-top: 6px solid #e50914;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+    }
+
+    @@keyframes spin {
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    /* ===== RESPONSIVE PAGE ===== */
+    @@media (max-width: 768px) {
+        .page {
+            padding: 30px 20px;
+        }
+
+        .top-bar {
+            flex-direction: column;
+            gap: 15px;
+            align-items: stretch;
+        }
+
+        .search-right {
+            width: 100%;
+            justify-content: flex-start;
+        }
+
+        .search-input {
+            width: 100%;
+        }
+
+        .search-btn {
+            white-space: nowrap;
+        }
+    }
+</style>
+
+<div class="page">
+    <div class="page-title">Películas</div>
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <button class="filter-toggle" onclick="toggleFilters()">☰ Filtrar por género</button>
+        <div class="search-right">
+            @using (Html.BeginForm("BuscarByName", Request.RequestContext.RouteData.Values["controller"].ToString(), FormMethod.Post, new { id = "formSearch", autocomplete = "off" }))
+            {
+                <input type="text" name="Buscar" class="search-input" placeholder="Buscar película..." value="@Model.Buscar" />
+                <button type="submit" class="search-btn">
+                    <i class="bi bi-search"></i>
+                </button>
+            }
+        </div>
+    </div>
+
+    <!-- GÉNEROS -->
+    <div id="genreSection" class="genre-container collapsed">
+        <a href="@Url.Action("Index","Movies")" class="@(Model.GeneroSeleccionado == null ? "genre-btn active-genre" : "genre-btn")">Todos</a>
+        @foreach (Generos genero in Enum.GetValues(typeof(Generos)))
+        {
+            var generoId = (int)genero;
+            var activo = Model.GeneroSeleccionado == generoId ? "genre-btn active-genre" : "genre-btn";
+            <a href="@Url.Action("FiltrarGenero","Movies", new { id = generoId })" class="@activo">@genero.ToString()</a>
+        }
+    </div>
+
+    <!-- GRID -->
+    <div class="grid">
+        @{
+            var lista = Model.MoviesBuscar ?? Model.TrendingMoviesWeek;
+        }
+        @foreach (var movie in lista.results)
+        {
+            var colorClass = movie.vote_average >= 8 ? "green" :
+                             movie.vote_average >= 5 ? "orange" : "red";
+            <div class="movie-card" onclick="InfoMovie(@movie.id)">
+                <img src="@string.Format("{0}{1}", GPRWeb.Modelos.ApiUrl.GetImage, movie.poster_path)" />
+                <span class="rating @colorClass">@movie.vote_average.ToString("0.0")</span>
+                <div class="overlay-hover"><h5>@movie.title</h5></div>
+            </div>
+        }
+    </div>
+</div>
+
+<div class="overlay-loading" id="overlay"><div class="spinner"></div></div>
+
+<script>
+function InfoMovie(id) {
+    $('#overlay').show();
+    $.ajax({
+        url: "@Url.Action("InfoMovie", "Movies")",
+        method: "GET",
+        data: { id: id },
+        success: function (response) {
+            if (response != null) {
+                $('body').append(response);
+                $('#transferModal').modal('show');
+                $('#overlay').hide();
+                $('#transferModal').on('hidden.bs.modal', function () { $(this).remove(); });
+            }
+        },
+        error: function () { $('#overlay').hide(); }
+    });
+}
+
+function toggleFilters() {
+    var section = document.getElementById("genreSection");
+    section.classList.toggle("collapsed");
+}
+
+window.onload = function () { document.getElementById('overlay').style.display = 'none'; };
+</script>

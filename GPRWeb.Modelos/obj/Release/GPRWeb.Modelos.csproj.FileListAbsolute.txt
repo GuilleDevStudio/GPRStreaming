@@ -1,0 +1,12 @@
+C:\Users\GPR\Desktop\GPRWeb\GPRWeb.Modelos\bin\Release\GPRWeb.Modelos.dll
+C:\Users\GPR\Desktop\GPRWeb\GPRWeb.Modelos\bin\Release\GPRWeb.Modelos.pdb
+C:\Users\GPR\Desktop\GPRWeb\GPRWeb.Modelos\obj\Release\GPRWeb.Modelos.csproj.AssemblyReference.cache
+C:\Users\GPR\Desktop\GPRWeb\GPRWeb.Modelos\obj\Release\GPRWeb.Modelos.csproj.CoreCompileInputs.cache
+C:\Users\GPR\Desktop\GPRWeb\GPRWeb.Modelos\obj\Release\GPRWeb.Modelos.dll
+C:\Users\GPR\Desktop\GPRWeb\GPRWeb.Modelos\obj\Release\GPRWeb.Modelos.pdb
+C:\Proyectos\GPRWeb\GPRWeb\GPRWeb.Modelos\bin\Release\GPRWeb.Modelos.dll
+C:\Proyectos\GPRWeb\GPRWeb\GPRWeb.Modelos\bin\Release\GPRWeb.Modelos.pdb
+C:\Proyectos\GPRWeb\GPRWeb\GPRWeb.Modelos\obj\Release\GPRWeb.Modelos.csproj.AssemblyReference.cache
+C:\Proyectos\GPRWeb\GPRWeb\GPRWeb.Modelos\obj\Release\GPRWeb.Modelos.csproj.CoreCompileInputs.cache
+C:\Proyectos\GPRWeb\GPRWeb\GPRWeb.Modelos\obj\Release\GPRWeb.Modelos.dll
+C:\Proyectos\GPRWeb\GPRWeb\GPRWeb.Modelos\obj\Release\GPRWeb.Modelos.pdb

@@ -1,0 +1,104 @@
+﻿@model GPRWeb.Models.LoginViewModel
+
+@{
+    ViewBag.Title = "Home Page";
+}
+<script src="https://www.google.com/recaptcha/api.js"></script>
+
+<main class="main-background">
+    <section class="gradient-custom">
+        <div class="container py-5 h-100">
+            <div class="row d-flex justify-content-center align-items-center h-100">
+                <div class="col-12 col-md-8 col-lg-6 col-xl-5">
+                    <div class="card shadow-lg bg-dark text-white" style="border-radius: 1rem;">
+                        <div class="card-body p-5 text-center">
+                            @using (Html.BeginForm("IniciarSesion", Request.RequestContext.RouteData.Values["controller"].ToString(), FormMethod.Post, new { enctype = "multipart/form-data", id = "myForm", autocomplete = "off" }))
+                            {
+
+
+                            <div class="mb-md-5 mt-md-4 pb-5">
+                                <h2 class="fw-bold mb-2 text-uppercase">Iniciar Sesión</h2>
+                                <p class="text-white-50 mb-5">Introduce los siguientes datos:</p>
+
+                                <div id="msgError" class="small pb-lg-2" style="color: red;"></div>
+                                <div id="msgError2" class="small pb-lg-2" style="color: red;"></div>
+
+
+                                <div data-mdb-input-init class="form-outline form-white mb-4">
+                                    <input type="checkbox" id="terminos" name="terminos" onclick="postTerminos()">
+                                    Acepto los <a href="#">términos y condiciones</a>
+                                </div>
+
+                                <div data-mdb-input-init class="form-outline form-white mb-4">
+                                    <div class="g-recaptcha" data-sitekey="6LfdnNcpAAAAAH9jvrdSRLV0kESWxCCq0-gu9AdR" data-callback="recaptchaCallback"></div>
+                                </div>
+                                <input type="button" id="btnIniciarSesion" class="btn btn-outline-light btn-lg px-5" onclick="javascript:validateForm()" value="INICIAR" />
+                            </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script>
+
+    function recaptchaCallback() {
+        $.ajax({
+            url: '@Url.Action("PostReCaptcha", "Login")',
+            cache: false,
+            type: 'POST',
+            contentType: 'application/json; charset=utf-8',
+            dataType: "json"
+        });
+    }
+
+    function postTerminos() {
+        if (document.getElementById('terminos').checked) {
+            $.ajax({
+                url: '@Url.Action("PostTerminos", "Login")',
+                cache: false,
+                type: 'POST',
+                contentType: 'application/json; charset=utf-8',
+                dataType: "json"
+            });
+        }
+    }
+
+    function validateForm() {
+        debugger;
+        var terminos = document.getElementById('terminos').checked;
+        var exito = true;
+        if (!terminos) {
+            document.getElementById("msgError").innerText = "*Debe aceptar los términos y condiciones";
+            exito = false;
+        }
+        var response = grecaptcha.getResponse();
+        if (response.length == 0) {
+            //reCaptcha not verified
+            document.getElementById("msgError2").innerText = "*Debe verificar su identidad";
+            exito = false;
+        }
+        if (exito) {
+            document.getElementById("myForm").submit();
+        }
+        return true;
+    }
+
+</script>
+
+<style>
+    body {
+        /* Establece la imagen de fondo */
+        background-image: url("../Images/bgLogin.jpg");
+        /* Ajusta la imagen según el tamaño de la ventana del navegador */
+        background-size: cover;
+        /* Centra la imagen */
+        background-position: center;
+        /* Fija la imagen para que no se desplace con el contenido */
+        background-attachment: fixed;
+        
+    }
+</style>

@@ -1,0 +1,368 @@
+﻿@model GPRWeb.Models.HomeViewModel
+
+<style>
+
+    body {
+        background: #0f0f0f;
+        color: white;
+    }
+
+    /* HERO */
+
+    .hero {
+        height: 90vh;
+        background: linear-gradient(to top,#0f0f0f 5%,rgba(0,0,0,0.6) 40%,transparent 70%), url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba') center/cover no-repeat;
+        display: flex;
+        align-items: center;
+        padding: 0 8%;
+    }
+
+    .hero-content {
+        max-width: 600px;
+    }
+
+    .hero h1 {
+        font-size: 56px;
+        font-weight: 800;
+        margin-bottom: 15px;
+    }
+
+    .hero p {
+        font-size: 18px;
+        color: #d0d0d0;
+        margin-bottom: 30px;
+    }
+
+    .hero-buttons {
+        display: flex;
+        gap: 15px;
+    }
+
+    .hero-btn {
+        padding: 14px 32px;
+        border-radius: 40px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: .25s;
+    }
+
+    .btn-movies {
+        background: #e50914;
+        color: white;
+    }
+
+        .btn-movies:hover {
+            background: #b20710;
+        }
+
+    .btn-series {
+        border: 2px solid white;
+        color: white;
+    }
+
+        .btn-series:hover {
+            background: white;
+            color: black;
+        }
+
+    /* SECTIONS */
+
+    .section {
+        padding: 60px 8%;
+    }
+
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+        .section-header h2 {
+            font-size: 26px;
+        }
+
+        .section-header a {
+            color: #aaa;
+            text-decoration: none;
+        }
+
+            .section-header a:hover {
+                color: white;
+            }
+
+    /* CAROUSEL */
+
+    .carousel {
+        display: flex;
+        gap: 18px;
+        overflow-x: auto;
+        scroll-behavior: smooth;
+        padding-bottom: 10px;
+    }
+
+        .carousel::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .carousel::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 20px;
+        }
+
+    /* CARD */
+
+    .home-card {
+        min-width: 180px;
+        position: relative;
+        transition: .3s;
+        cursor: pointer;
+    }
+
+        .home-card img {
+            width: 100%;
+            border-radius: 12px;
+            display: block;
+        }
+
+        .home-card:hover {
+            transform: scale(1.08);
+        }
+
+    /* HOVER OVERLAY (igual que Movies) */
+
+    .overlay-hover {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+        border-radius: 14px;
+        opacity: 0;
+        transition: opacity 0.25s ease;
+        display: flex;
+        align-items: flex-end;
+        padding: 15px;
+    }
+
+    .home-card:hover .overlay-hover {
+        opacity: 1;
+    }
+
+    .overlay-hover h5 {
+        margin: 0;
+        font-size: 15px;
+    }
+
+    /* rating */
+
+    .rating {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        background: #e50914;
+        padding: 4px 8px;
+        font-size: 12px;
+        border-radius: 20px;
+    }
+
+    /* QUICK ACCESS */
+
+    .quick {
+        padding: 60px 8%;
+    }
+
+    .quick-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+    }
+
+    .quick-card {
+        background: #181818;
+        border-radius: 16px;
+        padding: 40px;
+        transition: .3s;
+    }
+
+        .quick-card:hover {
+            transform: translateY(-5px);
+            background: #202020;
+        }
+
+        .quick-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .quick-card p {
+            color: #aaa;
+            margin-bottom: 20px;
+        }
+
+        .quick-card a {
+            color: #e50914;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+    /* MOBILE */
+
+    @@media (max-width:768px) {
+
+        .hero {
+            height: auto;
+            padding: 80px 25px;
+        }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+        .quick-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .section {
+            padding: 40px 25px;
+        }
+    }
+
+    .rating {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        padding: 4px 8px;
+        font-size: 12px;
+        border-radius: 20px;
+        font-weight: 600;
+    }
+
+    .green {
+        background: #21d07a;
+    }
+
+    .orange {
+        background: #f5c518;
+    }
+
+    .red {
+        background: #db2360;
+    }
+</style>
+
+<!-- HERO -->
+
+<div class="hero">
+    <div class="hero-content">
+
+        <h1>Tu portal de películas y series</h1>
+
+        <p>
+            Descubre tendencias, explora géneros y encuentra tu próxima película o serie favorita.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="/Movies" class="hero-btn btn-movies">Explorar películas</a>
+            <a href="/TvShows" class="hero-btn btn-series">Explorar series</a>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- QUICK ACCESS -->
+
+<div class="quick">
+
+    <div class="quick-grid">
+
+        <div class="quick-card">
+            <h3>Películas</h3>
+            <p>
+                Encuentra las películas más populares, filtra por género o busca tu favorita.
+            </p>
+            <a href="/Movies">Ir a películas →</a>
+        </div>
+
+        <div class="quick-card">
+            <h3>Series</h3>
+            <p>
+                Descubre nuevas series, selecciona temporada y episodio fácilmente.
+            </p>
+            <a href="/TvShows">Ir a series →</a>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- TRENDING MOVIES -->
+
+<div class="section">
+
+    <div class="section-header">
+        <h2>Películas en tendencia</h2>
+        <a href="/Movies">Ver todo</a>
+    </div>
+
+    <div class="carousel">
+
+        @foreach (var movie in Model.TrendingMoviesWeek.results)
+        {
+            var colorClass = movie.vote_average >= 8 ? "green" :
+                movie.vote_average >= 5 ? "orange" : "red";
+
+            <div class="home-card" onclick="location.href='/Movies'">
+
+                <img src="@string.Format("{0}{1}",GPRWeb.Modelos.ApiUrl.GetImage,movie.poster_path)" />
+
+                <span class="rating @colorClass">
+                    @movie.vote_average.ToString("0.0")
+                </span>
+
+                <div class="overlay-hover">
+                    <h5>@movie.title</h5>
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</div>
+
+
+<!-- TRENDING SERIES -->
+
+<div class="section">
+
+    <div class="section-header">
+        <h2>Series en tendencia</h2>
+        <a href="/TvShows">Ver todo</a>
+    </div>
+
+    <div class="carousel">
+
+        @foreach (var tv in Model.TrendingTvWeek.results)
+        {
+
+            var colorClass = tv.vote_average >= 8 ? "green" :
+                     tv.vote_average >= 5 ? "orange" : "red";
+
+            <div class="home-card" onclick="location.href='/TvShows'">
+
+                <img src="@string.Format("{0}{1}",GPRWeb.Modelos.ApiUrl.GetImage,tv.poster_path)" />
+
+                <span class="rating @colorClass">
+                    @tv.vote_average.ToString("0.0")
+                </span>
+
+                <div class="overlay-hover">
+                    <h5>@tv.name</h5>
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</div>

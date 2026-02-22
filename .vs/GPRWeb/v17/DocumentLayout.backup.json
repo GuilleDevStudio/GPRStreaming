@@ -1,0 +1,89 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Proyectos\\GPRWeb\\GPRWeb\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{ADCC5310-55E7-47E3-B6FD-0B89A72E583F}|GPRWeb\\GPRWeb.csproj|c:\\proyectos\\gprweb\\gprweb\\gprweb\\views\\tvshows\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{ADCC5310-55E7-47E3-B6FD-0B89A72E583F}|GPRWeb\\GPRWeb.csproj|solutionrelative:gprweb\\views\\tvshows\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ADCC5310-55E7-47E3-B6FD-0B89A72E583F}|GPRWeb\\GPRWeb.csproj|C:\\Proyectos\\GPRWeb\\GPRWeb\\gprweb\\views\\movies\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{ADCC5310-55E7-47E3-B6FD-0B89A72E583F}|GPRWeb\\GPRWeb.csproj|solutionrelative:gprweb\\views\\movies\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ADCC5310-55E7-47E3-B6FD-0B89A72E583F}|GPRWeb\\GPRWeb.csproj|C:\\Proyectos\\GPRWeb\\GPRWeb\\gprweb\\views\\shared\\infotvshowmodal.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{ADCC5310-55E7-47E3-B6FD-0B89A72E583F}|GPRWeb\\GPRWeb.csproj|solutionrelative:gprweb\\views\\shared\\infotvshowmodal.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ADCC5310-55E7-47E3-B6FD-0B89A72E583F}|GPRWeb\\GPRWeb.csproj|C:\\Proyectos\\GPRWeb\\GPRWeb\\gprweb\\views\\shared\\infomoviemodal.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{ADCC5310-55E7-47E3-B6FD-0B89A72E583F}|GPRWeb\\GPRWeb.csproj|solutionrelative:gprweb\\views\\shared\\infomoviemodal.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Proyectos\\GPRWeb\\GPRWeb\\GPRWeb\\Views\\Movies\\Index.cshtml",
+              "RelativeDocumentMoniker": "GPRWeb\\Views\\Movies\\Index.cshtml",
+              "ToolTip": "C:\\Proyectos\\GPRWeb\\GPRWeb\\GPRWeb\\Views\\Movies\\Index.cshtml",
+              "RelativeToolTip": "GPRWeb\\Views\\Movies\\Index.cshtml",
+              "ViewState": "AgIAAOEAAAAAAAAAAAAIwOsAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-22T11:10:26.218Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Proyectos\\GPRWeb\\GPRWeb\\GPRWeb\\Views\\TvShows\\Index.cshtml",
+              "RelativeDocumentMoniker": "GPRWeb\\Views\\TvShows\\Index.cshtml",
+              "ToolTip": "C:\\Proyectos\\GPRWeb\\GPRWeb\\GPRWeb\\Views\\TvShows\\Index.cshtml",
+              "RelativeToolTip": "GPRWeb\\Views\\TvShows\\Index.cshtml",
+              "ViewState": "AgIAANsAAAAAAAAAAAAYwO0AAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-22T11:07:40.365Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "InfoTvShowModal.cshtml",
+              "DocumentMoniker": "C:\\Proyectos\\GPRWeb\\GPRWeb\\GPRWeb\\Views\\Shared\\InfoTvShowModal.cshtml",
+              "RelativeDocumentMoniker": "GPRWeb\\Views\\Shared\\InfoTvShowModal.cshtml",
+              "ToolTip": "C:\\Proyectos\\GPRWeb\\GPRWeb\\GPRWeb\\Views\\Shared\\InfoTvShowModal.cshtml",
+              "RelativeToolTip": "GPRWeb\\Views\\Shared\\InfoTvShowModal.cshtml",
+              "ViewState": "AgIAAGQAAAAAAAAAAAAAAMQAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-22T09:10:58.164Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "InfoMovieModal.cshtml",
+              "DocumentMoniker": "C:\\Proyectos\\GPRWeb\\GPRWeb\\GPRWeb\\Views\\Shared\\InfoMovieModal.cshtml",
+              "RelativeDocumentMoniker": "GPRWeb\\Views\\Shared\\InfoMovieModal.cshtml",
+              "ToolTip": "C:\\Proyectos\\GPRWeb\\GPRWeb\\GPRWeb\\Views\\Shared\\InfoMovieModal.cshtml",
+              "RelativeToolTip": "GPRWeb\\Views\\Shared\\InfoMovieModal.cshtml",
+              "ViewState": "AgIAAFEAAAAAAAAAAAAYwHIAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-22T09:10:47.814Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

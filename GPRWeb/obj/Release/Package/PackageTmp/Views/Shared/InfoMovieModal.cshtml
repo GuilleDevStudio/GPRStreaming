@@ -1,0 +1,115 @@
+﻿@model GPRWeb.Models.InfoMovieViewModel
+
+<style>
+    .modal-body-hero {
+        position: relative;
+        height: 450px;
+        overflow: hidden;
+    }
+
+        .modal-body-hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.6;
+        }
+
+        .modal-body-hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.3);
+        }
+
+    .play-button {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: #e50914;
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 32px;
+        color: white;
+        cursor: pointer;
+        z-index: 2;
+        transition: transform 0.3s;
+    }
+
+        .play-button:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+    .modal-title-custom {
+        font-size: 28px;
+        font-weight: 700;
+    }
+
+    .modal-overview {
+        color: #ccc;
+        line-height: 1.6;
+        display: -webkit-box;
+        -webkit-line-clamp: none;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        display: none; /* Oculta la descripción al inicio */
+    }
+
+    .ver-mas-btn {
+        color: #e50914;
+        cursor: pointer;
+        font-weight: 600;
+        display: inline-block;
+        margin-top: 10px;
+    }
+</style>
+
+<div class="modal fade" id="transferModal" tabindex="-1" aria-labelledby="transferModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bg-dark text-white border-0 rounded-4">
+            <div class="modal-header">
+                <h5 class="modal-title modal-title-custom" id="transferModalLabel">@Model.movie.title</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <div class="modal-body-hero">
+                    <img src="@string.Format("{0}{1}",GPRWeb.Modelos.ApiUrl.GetImageBack,@Model.movie.backdrop_path)" />
+                    <div class="play-button" onclick="Reproducir(@Model.movie.id)">▶</div>
+                </div>
+
+                <div class="mt-3">
+                    <h5>Descripción</h5>
+                    <hr />
+                    <p class="modal-overview" id="overviewText">@Model.movie.overview</p>
+                    <span class="ver-mas-btn" onclick="toggleOverview()">Ver más</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $('#transferModal').on('show.bs.modal', function () { $('#overlay').show(); });
+    $('#transferModal').on('hidden.bs.modal', function () { $('#overlay').hide(); });
+
+    function Reproducir(id) {
+        window.open('https://vidsrc.me/embed/' + id, '_blank');
+    }
+
+    function toggleOverview() {
+        var p = document.getElementById('overviewText');
+        var btn = p.nextElementSibling;
+        if (p.style.display === "none") {
+            p.style.display = "block";
+            btn.innerText = "Ver menos";
+        } else {
+            p.style.display = "none";
+            btn.innerText = "Ver más";
+        }
+    }
+</script>

@@ -1,0 +1,68 @@
+﻿/* HERO */
+
+.hero {
+    height: 85vh;
+    width: 100%;
+    background: linear-gradient(to top, #141414 15%, transparent 60%), url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    padding: 0 60px;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin: 20px 0;
+    color: #ddd;
+}
+
+/* SECCIONES */
+
+.section-wrapper {
+    padding: 40px 60px;
+}
+
+    .section-wrapper h2 {
+        margin-bottom: 20px;
+        font-weight: 600;
+    }
+
+/* POSTERS */
+
+.poster-row {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-behavior: smooth;
+    padding-bottom: 10px;
+}
+
+    .poster-row::-webkit-scrollbar {
+        display: none;
+    }
+
+.poster-card {
+    flex: 0 0 auto;
+    width: 180px;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+    .poster-card img {
+        width: 100%;
+        border-radius: 10px;
+    }
+
+    .poster-card:hover {
+        transform: scale(1.1);
+        z-index: 5;
+    }

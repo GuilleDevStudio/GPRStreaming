@@ -1,0 +1,2 @@
+2026-02-19 22:07:31.898 +01:00 [INF] [AuthenticationHeaderHandler] Invalid user token for request GET:https://admin.grialkit.com/secure/grial/api/v1/packing/version-check/0.96
+2026-02-19 22:07:31.909 +01:00 [INF] Solution closed

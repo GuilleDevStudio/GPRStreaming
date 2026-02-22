@@ -1,0 +1,208 @@
+﻿@model GPRWeb.Models.InfoTvShowViewModel
+
+<style>
+    .modal-body-hero {
+        position: relative;
+        height: 450px;
+        overflow: hidden;
+    }
+
+        .modal-body-hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.6;
+        }
+
+        .modal-body-hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.3);
+        }
+
+    .play-button {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: #e50914;
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 32px;
+        color: white;
+        cursor: pointer;
+        z-index: 2;
+        transition: transform 0.3s;
+    }
+
+        .play-button:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+    .modal-title-custom {
+        font-size: 28px;
+        font-weight: 700;
+    }
+
+    .modal-overview {
+        color: #ccc;
+        line-height: 1.6;
+        display: -webkit-box;
+        -webkit-line-clamp: none;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        display: none; /* Oculta la descripción al inicio */
+    }
+
+    .ver-mas-btn {
+        color: #e50914;
+        cursor: pointer;
+        font-weight: 600;
+        display: inline-block;
+        margin-top: 10px;
+    }
+
+    /* Episode selector */
+    .episode-panel {
+        background: #111;
+        border-radius: 14px;
+        padding: 20px;
+        margin-top: 10px;
+    }
+
+    .episode-header {
+        font-weight: 600;
+        margin-bottom: 15px;
+        font-size: 18px;
+    }
+
+    .selector-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+
+    .selector-box {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .selector-label {
+        font-size: 13px;
+        color: #aaa;
+    }
+
+    .modern-select {
+        background: #1c1c1c;
+        border: 1px solid #333;
+        border-radius: 10px;
+        color: white;
+        padding: 10px 12px;
+        outline: none;
+        transition: 0.2s;
+    }
+
+        .modern-select:hover {
+            border-color: #e50914;
+        }
+
+        .modern-select:focus {
+            border-color: #e50914;
+            box-shadow: 0 0 0 2px rgba(229,9,20,0.3);
+        }
+
+    @@media (max-width: 768px) {
+        .selector-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="modal fade" id="transferModal" tabindex="-1" aria-labelledby="transferModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bg-dark text-white border-0 rounded-4">
+            <div class="modal-header">
+                <h5 class="modal-title modal-title-custom" id="transferModalLabel">@Model.TvShow.name</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <div class="modal-body-hero">
+                    <img src="@string.Format("{0}{1}",GPRWeb.Modelos.ApiUrl.GetImageBack,@Model.TvShow.backdrop_path)" />
+                    <div class="play-button" onclick="Reproducir(@Model.TvShow.id)">▶</div>
+                </div>
+
+                <div class="mt-3">
+                    <h5>Descripción</h5>
+                    <hr />
+                    <p class="modal-overview" id="overviewText">@Model.TvShow.overview</p>
+                    <span class="ver-mas-btn" onclick="toggleOverview()">Ver más</span>
+                </div>
+
+                <div class="episode-panel">
+                    <div class="episode-header">Selecciona temporada y capítulo</div>
+                    <div class="selector-grid">
+                        <div class="selector-box">
+                            <label class="selector-label">Temporada</label>
+                            @Html.DropDownListFor(model => model.TemporadaSelected,
+                                new SelectList(Model.ListaTemporadasDrop),
+                                new { @class = "modern-select", id = "TemporadaSelected", onchange = "updateChapters()" })
+                        </div>
+                        <div class="selector-box">
+                            <label class="selector-label">Capítulo</label>
+                            @Html.DropDownListFor(model => model.CapituloSelected,
+                                new SelectList(Model.ListaCapitulosDrop[Model.TemporadaSelected]),
+                                new { @class = "modern-select", id = "chapterDropdown" })
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+$('#transferModal').on('show.bs.modal', function () { $('#overlay').show(); });
+$('#transferModal').on('hidden.bs.modal', function () { $('#overlay').hide(); });
+
+function Reproducir(idTvShow) {
+    var season = document.getElementById("TemporadaSelected").value;
+    var episodie = document.getElementById("chapterDropdown").value;
+    var nSeason = season.match(/\d+/);
+    var nEpisodie = episodie.match(/\d+/);
+    var url = 'https://vidsrc.me/embed/' + idTvShow + '&s=' + nSeason + '&e=' + nEpisodie;
+    window.open(url, '_blank');
+}
+
+function toggleOverview() {
+    var p = document.getElementById('overviewText');
+    var btn = p.nextElementSibling;
+    if (p.style.display === "none") {
+        p.style.display = "block";
+        btn.innerText = "Ver menos";
+    } else {
+        p.style.display = "none";
+        btn.innerText = "Ver más";
+    }
+}
+
+function updateChapters() {
+    var season = document.getElementById("TemporadaSelected").value;
+    var chapters = @Html.Raw(Json.Encode(Model.ListaCapitulosDrop));
+    var chapterDropdown = document.getElementById("chapterDropdown");
+    chapterDropdown.innerHTML = "";
+    chapters[season].forEach(function(chapter) {
+        var option = document.createElement("option");
+        option.text = chapter;
+        option.value = chapter;
+        chapterDropdown.add(option);
+    });
+}
+</script>
